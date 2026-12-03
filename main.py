@@ -1,14 +1,17 @@
 import json
-from pathlib import Path
 import os
+from pathlib import Path
 
 CAP = 1000
-recipe_text = (Path(__file__).parent / "entry.txt").read_text(encoding="utf-8").strip()
-parts = {"chars": len(recipe_text), "cap": CAP}
-assert 1 <= parts["chars"] <= CAP, parts
+rice = (Path(__file__).parent / "entry.txt").read_text(encoding="utf-8").strip()
 
-outdir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
-outdir.mkdir(parents=True, exist_ok=True)
-with open(outdir / "entry.txt", "w", encoding="utf-8", newline="\n") as fh:
-    fh.write(recipe_text + "\n")
-print(json.dumps(parts))
+def main():
+    if not (1 <= len(rice) <= CAP):
+        raise SystemExit("cap check failed")
+    outdir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
+    outdir.mkdir(parents=True, exist_ok=True)
+    with open(outdir / "entry.txt", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(rice + "\n")
+    print(json.dumps({"chars": len(rice), "cap": CAP, "done": True}))
+
+main()
